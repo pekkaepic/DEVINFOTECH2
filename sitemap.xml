@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.sitemaps.org/schemas/sitemap/0.9
+                            http://www.sitemaps.org/schemas/sitemap/0.9/sitemap.xsd
+                            http://www.google.com/schemas/sitemap-image/1.1
+                            http://www.google.com/schemas/sitemap-image/1.1/sitemap-image.xsd">
+
+  <!-- ==========================================================================
+       HOMEPAGE
+       ========================================================================== -->
+  <url>
+    <loc>https://devinfotech.tech/</loc>
+    <lastmod>2026-09-28</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://devinfotech.tech/assets/images/logo.png</image:loc>
+      <image:title>Dev Infotech - Technology For Every Need</image:title>
+      <image:caption>Dev Infotech Logo and Corporate Branding</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://devinfotech.tech/assets/images/hero-laptop.svg</image:loc>
+      <image:title>Certified Refurbished Laptop Showcase</image:title>
+      <image:caption>Commercial Grade Tested Laptops - Dell, ThinkPad, HP, Apple</image:caption>
+    </image:image>
+  </url>
+
+  <!-- ==========================================================================
+       MINI SHOP / PRODUCTS CATALOG
+       ========================================================================== -->
+  <url>
+    <loc>https://devinfotech.tech/shop.html</loc>
+    <lastmod>2026-09-28</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://devinfotech.tech/assets/images/Dell-Latitude-7400.webp</image:loc>
+      <image:title>Dell Latitude Series Refurbished Laptops</image:title>
+      <image:caption>Enterprise Refurbished Dell Laptop with Warranty</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://devinfotech.tech/assets/images/Lenovo-ThinkPad-T480.webp</image:loc>
+      <image:title>Lenovo ThinkPad T480 Corporate Laptop</image:title>
+      <image:caption>Refurbished Lenovo ThinkPad for Developers and Businesses</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://devinfotech.tech/assets/images/MacBook-Air-M1.webp</image:loc>
+      <image:title>Apple MacBook Air M1 Refurbished</image:title>
+      <image:caption>Premium Refurbished MacBook with Battery Health Report</image:caption>
+    </image:image>
+  </url>
+
+  <!-- ==========================================================================
+       ABOUT US & QUALITY STANDARDS
+       ========================================================================== -->
+  <url>
+    <loc>https://devinfotech.tech/about.html</loc>
+    <lastmod>2026-09-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://devinfotech.tech/assets/images/Showroom.webp</image:loc>
+      <image:title>Dev Infotech Showroom and Diagnostic Experience Center</image:title>
+      <image:caption>Dev Infotech Madhu Vihar Delhi Showroom</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://devinfotech.tech/assets/images/Devinfotech%20Testing%20Facility.png</image:loc>
+      <image:title>Dev Infotech Hardware Testing & Refurbishing Facility</image:title>
+      <image:caption>Diagnostic Stress Testing and Refurbishment Lab</image:caption>
+    </image:image>
+  </url>
+
+  <!-- ==========================================================================
+       CONTACT US & SHOWROOM LOCATION
+       ========================================================================== -->
+  <url>
+    <loc>https://devinfotech.tech/contact.html</loc>
+    <lastmod>2026-09-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+</urlset>

@@ -186,6 +186,11 @@ function initDynamicContent() {
     if (el.tagName === "A") el.href = `tel:${SITE_CONFIG.contact.phoneRaw || SITE_CONFIG.contact.phone}`;
   });
 
+  document.querySelectorAll("[data-config='phoneSecondary']").forEach((el) => {
+    el.textContent = SITE_CONFIG.contact.phoneSecondary || "+91-8506060900";
+    if (el.tagName === "A") el.href = `tel:${SITE_CONFIG.contact.phoneSecondaryRaw || "+918506060900"}`;
+  });
+
   document.querySelectorAll("[data-config='email']").forEach((el) => {
     el.textContent = SITE_CONFIG.contact.email;
     if (el.tagName === "A") el.href = `mailto:${SITE_CONFIG.contact.email}`;
@@ -226,15 +231,33 @@ function initDynamicContent() {
     el.innerHTML = `&copy; ${currentYear} <strong>${SITE_CONFIG.businessName}</strong>. All rights reserved.`;
   });
 
+  // Dynamic WhatsApp Community Link Elements
+  document.querySelectorAll("[data-config='whatsappCommunity']").forEach((el) => {
+    if (SITE_CONFIG.social?.whatsappCommunity) {
+      if (el.tagName === "A") el.href = SITE_CONFIG.social.whatsappCommunity;
+    }
+  });
+
   // 6. Social Links Injection
   const socialContainer = document.querySelector(".footer-social-links");
   if (socialContainer && SITE_CONFIG.social) {
     socialContainer.innerHTML = "";
     const socialPlatforms = [
-      { name: "facebook", icon: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95C18.05 21.45 22 17.19 22 12z"/></svg>' },
-      { name: "instagram", icon: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>' },
-      { name: "linkedin", icon: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 10.9v8.37H9.2V10.9H6.46M7.83 6.25a1.62 1.62 0 1 0 0 3.24 1.62 1.62 0 0 0 0-3.24z"/></svg>' },
-      { name: "twitter", icon: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>' }
+      {
+        name: "facebook",
+        label: "Facebook",
+        icon: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95C18.05 21.45 22 17.19 22 12z"/></svg>'
+      },
+      {
+        name: "instagram",
+        label: "Instagram",
+        icon: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>'
+      },
+      {
+        name: "whatsappCommunity",
+        label: "WhatsApp Community",
+        icon: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.301-.15-1.781-.879-2.057-.98-.276-.1-.476-.15-.677.15-.2.3-.777.98-.953 1.18-.175.2-.351.226-.652.075-.301-.15-1.272-.469-2.423-1.496-.895-.799-1.5-1.786-1.676-2.087-.175-.301-.019-.464.132-.614.136-.135.301-.351.452-.527.15-.175.2-.301.3-.501.1-.2.05-.376-.025-.526-.075-.15-.677-1.63-.928-2.232-.244-.587-.493-.507-.677-.517-.175-.009-.376-.011-.577-.011-.2 0-.526.075-.802.376-.276.301-1.053 1.028-1.053 2.508 0 1.48 1.078 2.909 1.229 3.11.15.2 2.121 3.239 5.139 4.542.718.31 1.279.495 1.716.634.721.229 1.377.197 1.895.12.577-.087 1.781-.727 2.032-1.429.25-.702.25-1.304.175-1.43-.075-.125-.276-.2-.577-.35zM12.004 2C6.48 2 2 6.48 2 12.004c0 1.76.46 3.48 1.332 4.992L2.05 22l5.127-1.345a9.98 9.98 0 0 0 4.827 1.233c5.524 0 10.004-4.48 10.004-10.004C22.008 6.48 17.528 2 12.004 2zm0 18.232a8.21 8.21 0 0 1-4.188-1.15l-.3-.178-3.111.816.83-3.033-.195-.311a8.212 8.212 0 1 1 14.964-4.372c0 4.542-3.693 8.228-8.004 8.228z"/></svg>'
+      }
     ];
 
     socialPlatforms.forEach((p) => {
@@ -245,7 +268,8 @@ function initDynamicContent() {
         btn.target = "_blank";
         btn.rel = "noopener noreferrer";
         btn.className = "social-icon-btn";
-        btn.setAttribute("aria-label", p.name);
+        btn.setAttribute("aria-label", p.label || p.name);
+        btn.setAttribute("title", p.label || p.name);
         btn.innerHTML = p.icon;
         socialContainer.appendChild(btn);
       }
@@ -269,7 +293,7 @@ function formatCurrency(amount) {
  * Generates WhatsApp click-to-chat inquiry link with prefilled inquiry message
  */
 function generateWhatsAppInquiryUrl(product) {
-  const whatsappNumber = SITE_CONFIG?.contact?.whatsapp || "917835907661";
+  const whatsappNumber = SITE_CONFIG?.contact?.whatsapp || "918899682598";
   const bName = SITE_CONFIG?.businessName || "Dev Infotech";
   
   let msg = `Hello ${bName}! I am interested in inquiring about:\n\n`;
@@ -336,7 +360,7 @@ function renderProductCard(product) {
             <span>Details</span>
           </button>
           <a href="${whatsappUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp btn-sm">
-            <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2z"/></svg>
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M17.472 14.382c-.301-.15-1.781-.879-2.057-.98-.276-.1-.476-.15-.677.15-.2.3-.777.98-.953 1.18-.175.2-.351.226-.652.075-.301-.15-1.272-.469-2.423-1.496-.895-.799-1.5-1.786-1.676-2.087-.175-.301-.019-.464.132-.614.136-.135.301-.351.452-.527.15-.175.2-.301.3-.501.1-.2.05-.376-.025-.526-.075-.15-.677-1.63-.928-2.232-.244-.587-.493-.507-.677-.517-.175-.009-.376-.011-.577-.011-.2 0-.526.075-.802.376-.276.301-1.053 1.028-1.053 2.508 0 1.48 1.078 2.909 1.229 3.11.15.2 2.121 3.239 5.139 4.542.718.31 1.279.495 1.716.634.721.229 1.377.197 1.895.12.577-.087 1.781-.727 2.032-1.429.25-.702.25-1.304.175-1.43-.075-.125-.276-.2-.577-.35zM12.004 2C6.48 2 2 6.48 2 12.004c0 1.76.46 3.48 1.332 4.992L2.05 22l5.127-1.345a9.98 9.98 0 0 0 4.827 1.233c5.524 0 10.004-4.48 10.004-10.004C22.008 6.48 17.528 2 12.004 2zm0 18.232a8.21 8.21 0 0 1-4.188-1.15l-.3-.178-3.111.816.83-3.033-.195-.311a8.212 8.212 0 1 1 14.964-4.372c0 4.542-3.693 8.228-8.004 8.228z"/></svg>
             <span>Inquire</span>
           </a>
         </div>
@@ -459,15 +483,21 @@ function openProductModal(productId) {
           </tbody>
         </table>
 
-        <div class="modal-actions">
+        <div class="modal-actions" style="display: flex; flex-direction: column; gap: 0.75rem;">
           <a href="${whatsappUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp btn-block">
-            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2z"/></svg>
-            Inquire on WhatsApp
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M17.472 14.382c-.301-.15-1.781-.879-2.057-.98-.276-.1-.476-.15-.677.15-.2.3-.777.98-.953 1.18-.175.2-.351.226-.652.075-.301-.15-1.272-.469-2.423-1.496-.895-.799-1.5-1.786-1.676-2.087-.175-.301-.019-.464.132-.614.136-.135.301-.351.452-.527.15-.175.2-.301.3-.501.1-.2.05-.376-.025-.526-.075-.15-.677-1.63-.928-2.232-.244-.587-.493-.507-.677-.517-.175-.009-.376-.011-.577-.011-.2 0-.526.075-.802.376-.276.301-1.053 1.028-1.053 2.508 0 1.48 1.078 2.909 1.229 3.11.15.2 2.121 3.239 5.139 4.542.718.31 1.279.495 1.716.634.721.229 1.377.197 1.895.12.577-.087 1.781-.727 2.032-1.429.25-.702.25-1.304.175-1.43-.075-.125-.276-.2-.577-.35zM12.004 2C6.48 2 2 6.48 2 12.004c0 1.76.46 3.48 1.332 4.992L2.05 22l5.127-1.345a9.98 9.98 0 0 0 4.827 1.233c5.524 0 10.004-4.48 10.004-10.004C22.008 6.48 17.528 2 12.004 2zm0 18.232a8.21 8.21 0 0 1-4.188-1.15l-.3-.178-3.111.816.83-3.033-.195-.311a8.212 8.212 0 1 1 14.964-4.372c0 4.542-3.693 8.228-8.004 8.228z"/></svg>
+            <span>Inquire on WhatsApp</span>
           </a>
-          <a href="contact.html?product=${encodeURIComponent(product.name)}" class="btn btn-outline">
-            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-            Contact Form
-          </a>
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem;">
+            <a href="tel:+918899682598" class="btn btn-call btn-block" style="display: inline-flex; align-items: center; justify-content: center; gap: 0.4rem; font-size: 0.88rem; padding: 0.65rem 0.5rem;">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              <span>Call 8899682598</span>
+            </a>
+            <a href="tel:+918506060900" class="btn btn-call-outline btn-block" style="display: inline-flex; align-items: center; justify-content: center; gap: 0.4rem; font-size: 0.88rem; padding: 0.65rem 0.5rem;">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              <span>Call 8506060900</span>
+            </a>
+          </div>
         </div>
       </div>
     </div>
@@ -492,7 +522,7 @@ function initFloatingWhatsApp() {
   if (typeof SITE_CONFIG === "undefined" || !SITE_CONFIG.features?.showWhatsAppFloatingButton) return;
   if (document.querySelector(".floating-whatsapp")) return;
 
-  const whatsappNumber = SITE_CONFIG.contact.whatsapp || "919876543210";
+  const whatsappNumber = SITE_CONFIG.contact.whatsapp || "918899682598";
   const defaultMsg = encodeURIComponent(`Hello ${SITE_CONFIG.businessName}! I am visiting your website and would like to inquire about your refurbished laptops.`);
 
   const floatBtn = document.createElement("a");
@@ -502,7 +532,7 @@ function initFloatingWhatsApp() {
   floatBtn.className = "floating-whatsapp";
   floatBtn.setAttribute("aria-label", "Chat with us on WhatsApp");
   floatBtn.innerHTML = `
-    <svg viewBox="0 0 24 24"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2z"/></svg>
+    <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.301-.15-1.781-.879-2.057-.98-.276-.1-.476-.15-.677.15-.2.3-.777.98-.953 1.18-.175.2-.351.226-.652.075-.301-.15-1.272-.469-2.423-1.496-.895-.799-1.5-1.786-1.676-2.087-.175-.301-.019-.464.132-.614.136-.135.301-.351.452-.527.15-.175.2-.301.3-.501.1-.2.05-.376-.025-.526-.075-.15-.677-1.63-.928-2.232-.244-.587-.493-.507-.677-.517-.175-.009-.376-.011-.577-.011-.2 0-.526.075-.802.376-.276.301-1.053 1.028-1.053 2.508 0 1.48 1.078 2.909 1.229 3.11.15.2 2.121 3.239 5.139 4.542.718.31 1.279.495 1.716.634.721.229 1.377.197 1.895.12.577-.087 1.781-.727 2.032-1.429.25-.702.25-1.304.175-1.43-.075-.125-.276-.2-.577-.35zM12.004 2C6.48 2 2 6.48 2 12.004c0 1.76.46 3.48 1.332 4.992L2.05 22l5.127-1.345a9.98 9.98 0 0 0 4.827 1.233c5.524 0 10.004-4.48 10.004-10.004C22.008 6.48 17.528 2 12.004 2zm0 18.232a8.21 8.21 0 0 1-4.188-1.15l-.3-.178-3.111.816.83-3.033-.195-.311a8.212 8.212 0 1 1 14.964-4.372c0 4.542-3.693 8.228-8.004 8.228z"/></svg>
     <span>Chat with Us</span>
   `;
 

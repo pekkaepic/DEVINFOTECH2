@@ -41,10 +41,13 @@ const SITE_CONFIG = {
   // Contact Information (Directly from Business Card)
   contact: {
     managerName: "Manisha Saini",
-    phone: "+91-7835907661",
-    phoneRaw: "+917835907661",
-    whatsapp: "917835907661", // International format without + or spaces
-    email: "contact@devinfotech.com",
+    phone: "+91-8899682598",
+    phoneRaw: "+918899682598",
+    phoneSecondary: "+91-8506060900",
+    phoneSecondaryRaw: "+918506060900",
+    whatsapp: "918899682598", // International format without + or spaces
+    whatsappSecondary: "918506060900",
+    email: "devinfotech29@gmail.com",
     address: "E 20 B, 1st Floor, Gali No 25, Madhu Vihar, I.P Extension, Delhi - 110092",
     shortAddress: "Madhu Vihar, I.P Extension, Delhi - 110092",
     operatingHours: "Monday – Saturday: 10:00 AM – 8:00 PM (Sunday On Appointment)",
@@ -53,11 +56,9 @@ const SITE_CONFIG = {
 
   // Social Media Links (leave empty "" to hide)
   social: {
-    facebook: "https://facebook.com",
-    instagram: "https://instagram.com",
-    linkedin: "https://linkedin.com",
-    twitter: "https://twitter.com",
-    youtube: ""
+    facebook: "https://www.facebook.com/share/19YY5bgM8M/",
+    instagram: "https://www.instagram.com/dev.infotech.tech?stkn=dnoxOWVqOGYxeWtt",
+    whatsappCommunity: "https://chat.whatsapp.com/LJGAF9fTUTe6Ag4n2mZnab"
   },
 
   // Text & Copy Content (Matching Business Card)

@@ -852,6 +852,161 @@ button, input, select, textarea {
 }
 
 /* ==============================================================================
+ * WHATSAPP COMMUNITY SECTION STYLES (Light & Cohesive Theme)
+ * ============================================================================== */
+.community-section {
+  background-color: var(--color-bg);
+  border-top: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-border);
+  position: relative;
+  overflow: hidden;
+}
+
+.community-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 3.5rem;
+  align-items: center;
+}
+
+.community-content {
+  display: flex;
+  flex-direction: column;
+}
+
+.community-pill-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  background-color: #ECFDF5;
+  border: 1px solid rgba(37, 211, 102, 0.35);
+  padding: 0.4rem 1rem;
+  border-radius: var(--radius-full);
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #065F46;
+  margin-bottom: 1.25rem;
+  align-self: flex-start;
+}
+
+.community-pill-badge .pulse-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: #25D366;
+  box-shadow: 0 0 0 3px rgba(37, 211, 102, 0.25);
+  animation: pulseDot 2s infinite ease-in-out;
+  flex-shrink: 0;
+}
+
+.community-benefits-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.15rem;
+  margin-bottom: 2.25rem;
+}
+
+.community-benefit-item {
+  background-color: #FFFFFF;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 1.15rem 1.25rem;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.85rem;
+  box-shadow: var(--shadow-sm);
+  transition: var(--transition);
+}
+
+.community-benefit-item:hover {
+  border-color: #25D366;
+  box-shadow: var(--shadow-card-hover);
+  transform: translateY(-3px);
+}
+
+.community-benefit-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-sm);
+  background: rgba(37, 211, 102, 0.12);
+  color: #16A34A;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.community-benefit-icon svg {
+  width: 20px;
+  height: 20px;
+}
+
+.community-benefit-title {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--color-primary);
+  margin-bottom: 0.25rem;
+}
+
+.community-benefit-desc {
+  font-size: 0.83rem;
+  color: var(--color-text-muted);
+  line-height: 1.45;
+  margin: 0;
+}
+
+/* Simulated WhatsApp Broadcast Card */
+.community-preview-card {
+  background-color: #FFFFFF;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(6, 33, 61, 0.08);
+  transition: var(--transition);
+}
+
+.community-preview-card:hover {
+  box-shadow: 0 16px 36px rgba(6, 33, 61, 0.12);
+  border-color: rgba(37, 211, 102, 0.5);
+}
+
+.community-chat-header {
+  background: linear-gradient(135deg, #075E54 0%, #128C7E 100%);
+  color: #FFFFFF;
+  padding: 1.15rem 1.35rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.community-chat-body {
+  background-color: #F0F2F5;
+  background-image: radial-gradient(rgba(0, 0, 0, 0.03) 1px, transparent 1px);
+  background-size: 16px 16px;
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.community-chat-bubble {
+  background-color: #FFFFFF;
+  border-radius: var(--radius-md);
+  border-top-left-radius: 2px;
+  padding: 0.9rem 1.1rem;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+  font-size: 0.88rem;
+  line-height: 1.5;
+  color: var(--color-gray-800);
+}
+
+.community-chat-footer {
+  padding: 1rem 1.25rem;
+  background-color: #FFFFFF;
+  border-top: 1px solid var(--color-border);
+}
+
+/* ==============================================================================
  * CALL TO ACTION BANNER (CTA)
  * ============================================================================== */
 .cta-section {
@@ -964,6 +1119,19 @@ button, input, select, textarea {
   background-color: var(--color-secondary);
   color: #FFFFFF;
   transform: translateY(-3px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+}
+
+.social-icon-btn[aria-label="Facebook"]:hover {
+  background-color: #1877F2;
+}
+
+.social-icon-btn[aria-label="Instagram"]:hover {
+  background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285AEB 90%);
+}
+
+.social-icon-btn[aria-label="WhatsApp Community"]:hover {
+  background-color: #25D366;
 }
 
 .social-icon-btn svg {

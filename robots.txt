@@ -1,0 +1,23 @@
+# ==============================================================================
+# Robots.txt for Dev Infotech (https://devinfotech.tech)
+# Designed for Google Search Console, Bing Webmaster Tools & All Search Crawlers
+# ==============================================================================
+
+User-agent: *
+Allow: /
+Allow: /css/
+Allow: /js/
+Allow: /assets/
+Allow: /assets/images/
+Allow: /index.html
+Allow: /about.html
+Allow: /shop.html
+Allow: /contact.html
+
+# Disallow private, scratch, or system folders
+Disallow: /.git/
+Disallow: /.gemini/
+Disallow: /scratch/
+
+# Sitemap Location (Update domain to your live domain if different)
+Sitemap: https://devinfotech.tech/sitemap.xml

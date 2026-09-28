@@ -657,6 +657,17 @@
     width: 100%;
   }
 
+  /* WhatsApp Community Section Mobile Responsive */
+  .community-grid {
+    grid-template-columns: 1fr !important;
+    gap: 2.25rem !important;
+  }
+
+  .community-benefits-grid {
+    grid-template-columns: 1fr !important;
+    gap: 0.75rem !important;
+  }
+
   .footer-grid {
     grid-template-columns: 1fr;
     gap: 2.25rem;

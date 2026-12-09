@@ -180,8 +180,50 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
+  /**
+   * Injects ItemList + Product JSON-LD structured data for Rich Results
+   */
+  function injectShopProductSchema() {
+    if (document.getElementById("shop-products-schema")) return;
+    const baseUrl = "https://devinfotech.tech/";
+    const itemList = {
+      "@context": "https://schema.org",
+      "@type": "ItemList",
+      "name": "Dev Infotech Refurbished Laptops & Tech Catalog",
+      "itemListElement": PRODUCTS.map((p, idx) => ({
+        "@type": "ListItem",
+        "position": idx + 1,
+        "item": {
+          "@type": "Product",
+          "name": p.name,
+          "sku": p.id,
+          "brand": {
+            "@type": "Brand",
+            "name": p.brand || "Dev Infotech"
+          },
+          "image": baseUrl + p.image,
+          "description": p.description,
+          "offers": {
+            "@type": "Offer",
+            "priceCurrency": "INR",
+            "price": p.price,
+            "itemCondition": "https://schema.org/RefurbishedCondition",
+            "availability": p.inStock ? "https://schema.org/InStock" : "https://schema.org/OutOfStock",
+            "url": `${baseUrl}shop.html`
+          }
+        }
+      }))
+    };
+    const script = document.createElement("script");
+    script.id = "shop-products-schema";
+    script.type = "application/ld+json";
+    script.textContent = JSON.stringify(itemList);
+    document.head.appendChild(script);
+  }
+
   // Initial Load
   initBrandFilters();
   updateCategoryTabUI();
   applyFiltersAndRender();
+  injectShopProductSchema();
 });

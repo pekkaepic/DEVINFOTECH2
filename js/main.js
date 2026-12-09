@@ -330,7 +330,7 @@ function renderProductCard(product) {
       </div>
 
       <div class="product-img-wrapper">
-        <img src="${product.image}" alt="${product.name}" class="product-img" loading="lazy" onerror="this.src='assets/images/fallback.svg'">
+        <img src="${product.image}" alt="${product.name} - Refurbished ${product.brand} Laptop" class="product-img" width="400" height="300" loading="lazy" onerror="this.src='assets/images/fallback.svg'">
       </div>
 
       <div class="product-body">

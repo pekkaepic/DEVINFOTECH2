@@ -12,7 +12,7 @@
        ========================================================================== -->
   <url>
     <loc>https://devinfotech.tech/</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-09T09:52:06+05:30</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
     <image:image>
@@ -32,7 +32,7 @@
        ========================================================================== -->
   <url>
     <loc>https://devinfotech.tech/shop.html</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-09T09:52:06+05:30</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
     <image:image>
@@ -67,7 +67,7 @@
        ========================================================================== -->
   <url>
     <loc>https://devinfotech.tech/about.html</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-09T09:52:06+05:30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <image:image>
@@ -87,9 +87,14 @@
        ========================================================================== -->
   <url>
     <loc>https://devinfotech.tech/contact.html</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-09T09:52:06+05:30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://devinfotech.tech/assets/images/Showroom.webp</image:loc>
+      <image:title>Dev Infotech Delhi Showroom</image:title>
+      <image:caption>Dev Infotech Showroom at Madhu Vihar, I.P Extension, Delhi</image:caption>
+    </image:image>
   </url>
 
 </urlset>
